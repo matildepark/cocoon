@@ -47,6 +47,13 @@ func migrateSpaceTables(db *gorm.DB, logger *slog.Logger) error {
 			errs = append(errs, fmt.Errorf("%T: %w", model, err))
 		}
 	}
+	// The URI rewrite needs every table; a failure above is retried on the
+	// next start, and so is this.
+	if len(errs) == 0 {
+		if err := migrateSpaceURIs(db, logger); err != nil {
+			errs = append(errs, fmt.Errorf("space uris: %w", err))
+		}
+	}
 	return errors.Join(errs...)
 }
 

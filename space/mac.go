@@ -147,7 +147,7 @@ type CreateMacParams struct {
 // Atproto-Space-Commit header describing it, and a MAC covering that header,
 // keyed by lowercase header name. The header holds the commit's fields, e.g.
 //
-//	ver=1, repo="did:example:alice", space="at://...", rev="3mwcj3b6uak2f", data=:q3J0...=:
+//	ver=1, repo="did:example:alice", space="at:space/...", rev="3mwcj3b6uak2f", data=:q3J0...=:
 func CreateCommitMacHeaders(c Commit, p CreateMacParams) map[string]string {
 	header := serializeSFDictionary([]sfDictEntry{
 		{"ver", sfItem{Value: c.Ver}},
@@ -163,7 +163,7 @@ func CreateCommitMacHeaders(c Commit, p CreateMacParams) map[string]string {
 // Atproto-Space-Record header naming it, and a MAC covering that header, keyed
 // by lowercase header name. The header holds the record's uri and cid, e.g.
 //
-//	uri="at://...", cid="bafyrei..."
+//	uri="at:space/...", cid="bafyrei..."
 func CreateRecordMacHeaders(uri string, c cid.Cid, p CreateMacParams) map[string]string {
 	header := serializeSFDictionary([]sfDictEntry{
 		{"uri", sfItem{Value: uri}},

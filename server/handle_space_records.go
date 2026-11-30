@@ -498,7 +498,7 @@ func (s *Server) handleSpaceListRecords(e echo.Context) error {
 		if err != nil {
 			return nil, err
 		}
-		if c := q.Get("cursor"); c != "" && !validAtURI(c) {
+		if c := q.Get("cursor"); c != "" && !validSpaceURICursor(c) {
 			return nil, errInvalid("InvalidCursor", "Malformed cursor")
 		}
 		rows, err := s.spaceStore(nil, p.repo).listRecords(p.ref.String(), limit, q.Get("cursor"), collection)
@@ -699,7 +699,8 @@ func (s *Server) handleSpaceListSpaces(e echo.Context) error {
 	return writeSpaceResult(e, body, err)
 }
 
-// validAtURI is a loose check of an at:// URI used as a cursor.
-func validAtURI(s string) bool {
-	return strings.HasPrefix(s, "at://") && !strings.ContainsAny(s, " \t\r\n")
+// validSpaceURICursor is a loose check of a space record URI used as a
+// cursor.
+func validSpaceURICursor(s string) bool {
+	return strings.HasPrefix(s, space.URIPrefix) && !strings.ContainsAny(s, " \t\r\n")
 }

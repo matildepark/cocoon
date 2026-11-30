@@ -1,9 +1,11 @@
 # Spaces (permissioned data)
 
 Cocoon implements the ATProto Spaces alpha: permissioned data that never
-reaches the firehose. It tracks the reference implementation's November 12,
-2026 alpha (`permissioned-data-alpha` at `d4def6e9`, published as
-`0.0.0-spaces-alpha-20261112204144`). The lexicons are vendored unmodified in
+reaches the firehose. It tracks the reference implementation's November 24,
+2026 alpha (`permissioned-data-alpha` at `1f510f8e`, published as
+`0.0.0-spaces-alpha-20261124235736`), which changed space URIs from
+`at://{authority}/space/...` to `at:space/{authority}/...`; at startup Cocoon
+rewrites URIs stored in the older form. The lexicons are vendored unmodified in
 `lexicons/com/atproto/{space,memberspace,managedspace,personalspace}` (see
 `lexicons/SOURCE`). The alpha changes often and has no backwards
 compatibility, so a format change upstream replaces the old one here.
@@ -11,10 +13,10 @@ compatibility, so a format change upstream replaces the old one here.
 ## What a space is
 
 A space is a group's private data, addressed as
-`at://{authority}/space/{spaceType}/{skey}`. Its authority (a DID) decides who
+`at:space/{authority}/{spaceType}/{skey}`. Its authority (a DID) decides who
 may read and write. Each member who writes keeps a space repo for it on their
 own PDS, and the space is the union of those repos. A record in a space is
-addressed as `at://{authority}/space/{spaceType}/{skey}/{author}/{collection}/{rkey}`.
+addressed as `at:space/{authority}/{spaceType}/{skey}/{author}/{collection}/{rkey}`.
 
 A space repo is a flat set of records rather than an MST. Its commit names the
 repo, space and rev and carries the digest of an LtHash set hash (`data`), but
